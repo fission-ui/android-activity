@@ -337,8 +337,11 @@ impl WaitableNativeActivityState {
             }
         }
 
-        let saved_state =
-            unsafe { std::slice::from_raw_parts(saved_state_in as *const u8, saved_state_size) };
+        let saved_state = if saved_state_size == 0 {
+            &[]
+        } else {
+            unsafe { std::slice::from_raw_parts(saved_state_in as *const u8, saved_state_size) }
+        };
 
         let config = unsafe {
             let config = ndk_sys::AConfiguration_new();
